@@ -2,15 +2,127 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Этот тег ЖЕСТКО запрещает странице быть шире экрана телефона -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Приглашение на День Рождения</title>
-    <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: linear-gradient(135deg, #fce3ec 0%, #ffe9d6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Comfortaa', cursive;
+            padding: 15px;
+            /* Запрещаем любую прокрутку вбок */
+            overflow-x: hidden; 
+            width: 100%;
+        }
+
+        .invitation-card {
+            background-color: #ffffff;
+            padding: 25px 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px; /* Карточка не будет шире 400 пикселей */
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #ffdeeb;
+            /* Чтобы длинные слова не растягивали карточку */
+            word-wrap: break-word; 
+        }
+
+        .invitation-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 6px;
+            background: linear-gradient(to right, #ff9a9e, #fecfef);
+        }
+
+        .save-the-date { font-size: 10px; letter-spacing: 2px; color: #b0a0a0; text-transform: uppercase; margin-bottom: 5px; }
+        .date { font-size: 20px; color: #ff6b81; font-weight: 700; margin-bottom: 10px; }
+        .title { font-size: 22px; color: #444; margin-bottom: 15px; line-height: 1.2; }
+        .description { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 20px; }
+
+        .details { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; }
+        .detail-item p { font-size: 13px; color: #555; margin-top: 5px; }
+        .icon { font-size: 22px; display: block; margin-bottom: 3px; }
+
+        .btn {
+            display: inline-block;
+            background: #ff9a9e;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-family: 'Comfortaa', cursive;
+            box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4);
+            transition: 0.3s;
+            width: 100%; /* Кнопка на всю ширину карточки */
+            max-width: 250px;
+        }
+        .btn:active { background: #ff6b81; }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(3px);
+            align-items: center; /* Центрируем по вертикали */
+            justify-content: center; /* Центрируем по горизонтали */
+            padding: 15px;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 25px 20px;
+            border-radius: 20px;
+            max-width: 320px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideDown 0.3s ease-out;
+            word-wrap: break-word;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            color: #aaa;
+            position: absolute;
+            top: 10px; right: 15px;
+            font-size: 26px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal-content h2 { color: #ff6b81; margin-bottom: 10px; font-size: 20px; }
+        .modal-content p { color: #555; margin-bottom: 10px; font-size: 13px; line-height: 1.4; }
+        .modal-text-highlight { font-size: 15px !important; color: #ff6b81 !important; font-weight: bold; margin-top: 15px !important; }
+
+    </style>
 </head>
 <body>
 
     <div class="invitation-card">
-        <!-- ... (верхняя часть без изменений) ... -->
         <div class="header">
             <p class="save-the-date">SAVE THE DATE</p>
             <h1 class="date">15 / 07 / 2025</h1>
@@ -19,15 +131,14 @@
         <h2 class="title">Приглашаю на<br>День Рождения!</h2>
 
         <p class="description">
-            Дорогие друзья!<br>
-            С радостью приглашаю вас на наш др. 
+            С радостью приглашаю вас на наш др.<br>
             Будет много смеха, вкусной еды и хорошего настроения!
         </p>
 
         <div class="details">
             <div class="detail-item">
                 <span class="icon">📍</span>
-                <p>мой дом<br>ул. Петухова, д. 105</p>
+                <p>Мой дом<br>ул. Петухова, д. 105</p>
             </div>
             <div class="detail-item">
                 <span class="icon">⏰</span>
@@ -35,43 +146,35 @@
             </div>
         </div>
 
-        <!-- Вместо ссылки делаем кнопку, которая открывает окно -->
         <button class="btn" id="openModalBtn">Я приду!</button>
     </div>
 
-        <!-- Всплывающее окно (Модальное окно) -->
+    <!-- Модальное окно -->
     <div id="myModal" class="modal">
         <div class="modal-content">
             <span class="close">&times;</span>
             <h2>Отлично! 🎉</h2>
             <p>Я очень рад, что ты придёшь!</p>
-            <p style="font-size: 18px; color: #ff6b81; font-weight: bold; margin-top: 20px;">
-                Напиши мне в MAX то-что ты придешь! 💌
-            </p>
+            <p class="modal-text-highlight">Напиши мне в MAX то-что ты придешь! 💌</p>
         </div>
     </div>
 
-    <!-- Скрипт для работы кнопки и копирования -->
     <script>
-        // Находим элементы
         const modal = document.getElementById("myModal");
         const btn = document.getElementById("openModalBtn");
         const span = document.getElementsByClassName("close")[0];
 
-        // Открыть окно при клике на кнопку
         btn.onclick = function() {
-            modal.style.display = "block";
+            modal.classList.add("active");
         }
 
-        // Закрыть окно при клике на крестик
         span.onclick = function() {
-            modal.style.display = "none";
+            modal.classList.remove("active");
         }
 
-        // Закрыть окно при клике вне его области
         window.onclick = function(event) {
             if (event.target == modal) {
-                modal.style.display = "none";
+                modal.classList.remove("active");
             }
         }
     </script>
